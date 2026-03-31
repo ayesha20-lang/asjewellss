@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        if (localStorage.getItem('isAdminVerified') !== 'true') {
+            window.location.href = 'admin-login.html';
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - ASjewells</title>
+    <link rel="stylesheet" href="style.css?v=2.1">
+</head>
+<body>
+    <header>
+        <div class="top-announcement">
+            <p>Free Shipping | Best Prices Since 2009! | Stores</p>
+        </div>
+        <div class="eid-notice">
+            <p>Orders placed after 16th March will be delivered after Eid. Prices exclude GST. 3% GST applied at checkout.</p>
+        </div>
+        <nav class="admin-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #000; border-bottom: 1px solid #333;">
+            <div class="logo"><a href="index.html" style="color: #f0c48a; text-decoration: none; font-size: 20px; font-weight: bold;">ASjewells Admin</a></div>
+            <div class="admin-controls" style="display: flex; gap: 15px; align-items: center;">
+                <button id="admin-logout-btn" style="background: transparent; border: 1px solid #f0c48a; color: #f0c48a; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; text-transform: uppercase;">Logout</button>
+                <a href="index.html" style="color: #888; text-decoration: none; font-size: 12px; text-transform: uppercase;">Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="admin-container">
+            <h2>Admin Panel</h2>
+            <form id="add-product-form">
+                <h3>Add New Product</h3>
+                
+                <label style="font-size: 15px; font-weight: bold; color: #f0c48a; margin-top: 10px; display: block;">1. Select Category First:</label>
+                <select id="product-category" required style="padding: 10px; border: 1px solid #ccc; font-family: inherit; font-size: 14px; margin-bottom: 15px; width: 100%; cursor: pointer;">
+                    <option value="" disabled selected>-- Choose Category --</option>
+                    <option value="Earrings">Earrings</option>
+                    <option value="Rings">Rings</option>
+                    <option value="Pendants">Pendants</option>
+                    <option value="Bracelets">Bracelets</option>
+                    <option value="Sets">Sets</option>
+                    <option value="Men">Men</option>
+                    <option value="Religious Pendants">Religious Pendants</option>
+                    <option value="Jhumkas">Jhumkas</option>
+                </select>
+                
+                <label style="font-size: 15px; font-weight: bold; color: #f0c48a; margin-top: 10px; display: block; border-top: 1px solid #eee; padding-top: 10px;">2. Product Details:</label>
+                
+                <label style="font-size: 13px; color: #888; margin-top: 5px; display: block;">Product Title:</label>
+                <input type="text" id="product-title" placeholder="e.g. Gold Plated Ring" required>
+                
+                <label style="font-size: 13px; color: #888; margin-top: 5px; display: block;">Price (Rs):</label>
+                <input type="number" id="product-price" placeholder="e.g. 1500" required>
+                
+                <label style="font-size: 13px; color: #888; margin-top: 5px; display: block;">Description:</label>
+                <textarea id="product-description" placeholder="Detailed product description..." required></textarea>
+                
+                <label style="font-size: 13px; color: #888; margin-top: 5px; display: block;">Upload Image:</label>
+                <input type="file" id="product-image-file" accept="image/*" required title="Choose Image" style="background-color: #fff; color: #000; cursor: pointer;">
+                <input type="hidden" id="product-image" value="">
+                
+                <label style="font-size: 13px; color: #888; margin-top: 5px; display: block;">Color:</label>
+                <input type="text" id="product-color" placeholder="e.g. Gold" required>
+                
+                <label style="font-size: 13px; color: #888; margin-top: 5px; display: block;">Metal Finish:</label>
+                <input type="text" id="product-metal-finish" placeholder="e.g. Gold Plated" required>
+                
+                <label style="font-size: 13px; color: #888; margin-top: 5px; display: block;">Stone Color:</label>
+                <input type="text" id="product-stone-color" placeholder="e.g. Clear or None" required>
+                
+                <label style="font-size: 13px; color: #888; margin-top: 5px; display: block;">Length:</label>
+                <input type="text" id="product-length" placeholder="e.g. 2 cm" required>
+                
+                <label style="font-size: 13px; color: #888; margin-top: 5px; display: block;">Width:</label>
+                <input type="text" id="product-width" placeholder="e.g. 2 cm" required>
+                
+                <label style="font-size: 13px; color: #888; margin-top: 5px; display: block;">Stock Quantity:</label>
+                <input type="number" id="product-stock" placeholder="e.g. 10" required>
+                
+                <button type="submit" style="margin-top: 15px;">Add Product</button>
+            </form>
+            <div class="product-list-admin">
+                <h3>Existing Products</h3>
+                <!-- Product list for editing and deleting will be dynamically inserted here -->
+            </div>
+
+            <div class="notice-update-admin" style="margin-bottom: 30px; background: #f9f9f9; border: 1px solid #ddd; padding: 20px; border-radius: 5px;">
+                <h3>Update Global Notice</h3>
+                <form id="update-notice-form" style="display: flex; flex-direction: column; gap: 10px; max-width: 500px;">
+                    <textarea id="notice-text" rows="3" placeholder="Enter new notification message..." required style="padding: 10px; border: 1px solid #ccc; font-family: inherit; font-size: 14px;"></textarea>
+                    <button type="submit" style="background: #000; color: #fff; padding: 10px; border: none; cursor: pointer; font-weight: bold;">Update Notice</button>
+                </form>
+            </div>
+
+            <div class="active-carts-section-admin" style="margin-bottom: 50px; background: #fffcf5; border: 1px solid #f0c48a; padding: 20px; border-radius: 8px;">
+                <h3 style="color: #c5a059;">Active Carts Monitor (Live)</h3>
+                <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Monitor what customers are currently adding to their carts.</p>
+                <div id="active-carts-dashboard" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                    <!-- Active carts will be dynamically inserted here -->
+                    <p style="color: #999; font-style: italic;">Loading active carts...</p>
+                </div>
+            </div>
+
+            <div class="orders-section-admin">
+                <h3>Recent Orders</h3>
+                <div id="orders-dashboard">
+                    <!-- Orders will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <div class="reviews-section-admin" style="margin-top: 40px;">
+                <h3>Customer Reviews</h3>
+                <p style="font-size: 13px; color: #777; margin-bottom: 10px;">
+                    Customers ke diye gaye product reviews aur star ratings yahan dikhay ja rahe hain.
+                </p>
+                <div id="reviews-dashboard"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 15px;">
+                    <p style="color: #999; font-style: italic;">Loading reviews...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>Copyright © 2026 ASjewells Admin Panel.</p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js?v=2.1"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        if (localStorage.getItem('adminAuth') !== 'true') {
+            window.location.href = 'admin-login.html';
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product - ASjewells</title>
+    <link rel="stylesheet" href="style.css?v=1.2">
+</head>
+
+<body>
+    <header>
+        <div class="top-announcement">
+            <p>Free Shipping | Best Prices Since 2009! | Stores</p>
+        </div>
+        <div class="eid-notice">
+            <p>Orders placed after 16th March will be delivered after Eid. Prices exclude GST. 3% GST applied at
+                checkout.</p>
+        </div>
+        <nav>
+            <div class="logo"><a href="index.html">ASjewells Admin</a></div>
+            <div class="nav-search">
+                <input type="text" id="nav-search-bar" placeholder="Search Products">
+            </div>
+            <div class="nav-auth" id="admin-nav-auth-links" style="display: flex; gap: 15px; align-items: center;">
+                <a href="admin.html" class="logout-btn" style="color:#fff; border-color:#fff;">Back to Admin</a>
+                <button id="admin-logout-btn" class="logout-btn"
+                    style="color:#fff; border-color:#fff; background:transparent;">Admin Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="admin-container">
+            <h2>Edit Product</h2>
+            <form id="edit-product-form">
+                <!-- Form fields will be dynamically inserted here -->
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>Copyright © 2026 ASjewells Admin Panel.</p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js?v=1.2"></script>
+</body>
+
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - ASjewells</title>
+    <link rel="stylesheet" href="style.css?v=2.1">
+</head>
+
+<body>
+    <header>
+        <div class="top-announcement">
+            <p>Free Shipping | Best Prices Since 2009! | Stores</p>
+        </div>
+        <div class="eid-notice">
+            <p>Orders placed after 16th March will be delivered after Eid. Prices exclude GST. 3% GST applied at checkout.</p>
+        </div>
+        <nav>
+            <div class="logo"><a href="index.html">ASjewells</a></div>
+            <div class="nav-categories">
+                <a href="#" class="dropdown-toggle">Shop by Category <span class="arrow">&#9662;</span></a>
+                <ul class="dropdown">
+                    <li><a href="index.html">All Categories</a></li>
+                    <li><a href="index.html?category=Earrings">Earrings</a></li>
+                    <li><a href="index.html?category=Rings">Rings</a></li>
+                    <li><a href="index.html?category=Pendants">Pendants</a></li>
+                    <li><a href="index.html?category=Bracelets">Bracelets</a></li>
+                    <li><a href="index.html?category=Sets">Sets</a></li>
+                    <li><a href="index.html?category=Men">Men</a></li>
+                    <li><a href="index.html?category=Religious Pendants">Religious Pendants</a></li>
+                    <li><a href="index.html?category=Jhumkas">Jhumkas</a></li>
+                </ul>
+            </div>
+            <div class="nav-search">
+                <input type="text" id="nav-search-bar" placeholder="Search Products">
+            </div>
+            <div class="nav-auth" id="nav-auth-links">
+                <a href="login.html">Login</a>
+                <a href="signup.html">Register</a>
+            </div>
+            <div class="nav-cart">
+                <a href="cart.html">
+                    <span id="cart-count">0</span>
+                    Cart
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="cart-container">
+            <h2>Shopping Cart</h2>
+            <div class="cart-items">
+                <!-- Cart items will be dynamically inserted here -->
+            </div>
+
+            <div class="cart-total" id="cart-total-container"
+                style="display: none; margin-top: 20px; text-align: right; font-size: 20px; font-weight: bold; color: #f0c48a;">
+                <p>Total: <span id="cart-total-price">Rs 0</span></p>
+                <button id="clear-cart-btn"
+                    style="background: none; border: 1px solid #ff4444; color: #ff4444; padding: 5px 15px; border-radius: 4px; cursor: pointer; font-size: 14px; margin-top: 10px;">Clear
+                    All Items</button>
+            </div>
+
+            <div id="login-to-checkout-notice"
+                style="display: none; margin-top: 40px; border-top: 1px solid #333; padding-top: 30px; text-align: center;">
+                <h3 style="color: #f0c48a; margin-bottom: 20px;">Please Login to Place Your Order</h3>
+                <p style="margin-bottom: 25px; color: #ccc;">You must be logged in to provide shipping details and
+                    complete your purchase.</p>
+                <div style="display: flex; justify-content: center; gap: 20px;">
+                    <a href="login.html" class="auth-btn" style="width: auto; padding: 10px 40px;">Login</a>
+                    <a href="signup.html" class="auth-btn"
+                        style="width: auto; padding: 10px 40px; background: none; border: 1px solid #f0c48a; color: #f0c48a;">Register</a>
+                </div>
+            </div>
+
+            <div id="checkout-section"
+                style="display: none; margin-top: 40px; border-top: 1px solid #333; padding-top: 30px;">
+                <h2 style="margin-bottom: 20px;">Shipping Details</h2>
+                <form id="place-order-form" class="auth-form" style="max-width: 600px; margin: 0;">
+                    <div class="form-group">
+                        <label for="customer-name">Full Name</label>
+                        <input type="text" id="customer-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="father-name">Father Name</label>
+                        <input type="text" id="father-name" placeholder="Enter father's name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-phone">Phone Number</label>
+                        <input type="tel" id="customer-phone" placeholder="Enter phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-email">Email Address</label>
+                        <input type="email" id="customer-email" placeholder="Enter email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-address">Shipping Address</label>
+                        <textarea id="customer-address" placeholder="Enter full address"
+                            style="width: 100%; padding: 12px; background: #1a1a1a; border: 1px solid #333; color: #fff; border-radius: 4px; min-height: 100px;"
+                            required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-city">City</label>
+                        <input type="text" id="customer-city" placeholder="e.g. Gujranwala, Lahore..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="postal-code">Postal Code</label>
+                        <input type="text" id="postal-code" placeholder="Enter postal code" required>
+                    </div>
+
+                    <div
+                        style="background-color: #222; padding: 12px; border-radius: 6px; border: 1px dashed #f0c48a; margin-top: 20px; text-align: center; font-size: 14px;">
+                        <span style="color: #f0c48a; font-weight: bold;">Shipping Note:</span> Delivery charges for
+                        <strong>Gujranwala</strong> are <strong>Rs 250</strong>. For all other cities, charges are
+                        <strong>Rs 350</strong>.
+                    </div>
+
+                    <div class="order-summary"
+                        style="background: #111; padding: 20px; border-radius: 8px; margin: 15px 0; border: 1px solid #333;">
+                        <h3 style="color: #f0c48a; margin-bottom: 15px;">Order Summary</h3>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Subtotal:</span>
+                            <span id="summary-subtotal">Rs 0</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Shipping:</span>
+                            <span id="summary-shipping" style="color: #f0c48a;">Rs 350</span>
+                        </div>
+                        <div
+                            style="display: flex; justify-content: space-between; font-weight: bold; border-top: 1px solid #333; padding-top: 10px; font-size: 18px; margin-bottom: 15px;">
+                            <span>Total:</span>
+                            <span id="summary-total" style="color: #f0c48a;">Rs 0</span>
+                        </div>
+
+                        <div class="payment-method-section"
+                            style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #333;">
+                            <h3 style="color: #f0c48a; font-size: 16px; margin-bottom: 10px;">Payment Method</h3>
+                            <div style="display: flex; flex-direction: column; gap: 12px; color: #ddd; font-size: 15px; margin-bottom: 20px;">
+                                <label style="display: flex; align-items: center; justify-content: flex-start; gap: 10px; cursor: pointer; margin: 0; width: fit-content;">
+                                    <input type="radio" name="payment-method" id="payment-cod" value="Cash on Delivery" checked
+                                        style="accent-color: #f0c48a; margin: 0; width: 16px; height: 16px;">
+                                    <span style="font-size: 15px;">Cash on Delivery (COD)</span>
+                                </label>
+                                <label style="display: flex; align-items: center; justify-content: flex-start; gap: 10px; cursor: pointer; margin: 0; width: fit-content;">
+                                    <input type="radio" name="payment-method" id="payment-easypaisa" value="Easypaisa"
+                                        style="accent-color: #f0c48a; margin: 0; width: 16px; height: 16px;">
+                                    <span style="font-size: 15px;">Pay via Easypaisa</span>
+                                </label>
+                            </div>
+
+                            <div id="easypaisa-details"
+                                style="display: none; background: #181818; border-radius: 8px; padding: 20px; border: 1px solid #333; font-size: 14px; color: #ddd; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
+                                <h4 style="color: #f0c48a; margin-top: 0; margin-bottom: 15px; font-size: 16px; border-bottom: 1px dashed #333; padding-bottom: 10px;">Deposit Instructions</h4>
+                                
+                                <div style="display: grid; grid-template-columns: auto 1fr; gap: 10px; margin-bottom: 15px; background: #222; padding: 12px; border-radius: 6px; border-left: 3px solid #f0c48a;">
+                                    <strong style="color: #999;">Name:</strong>
+                                    <span style="color: #fff; font-weight: bold;">Ayesha Luqman</span>
+                                    <strong style="color: #999;">Account Number:</strong>
+                                    <span style="color: #fff; font-weight: bold; font-family: monospace; font-size: 16px;">0348 9025958</span>
+                                </div>
+
+                                <p style="margin-bottom: 15px; color: #bbb; line-height: 1.5;">
+                                    Please send your payment to the Easypaisa account details above. Once completed, enter your Transaction ID or Reference number below to verify your order.
+                                </p>
+                                
+                                <label for="easypaisa-transaction-id" style="display: block; margin-bottom: 8px; font-weight: bold; color: #f0c48a;">Easypaisa Transaction ID / Reference</label>
+                                <input type="text" id="easypaisa-transaction-id"
+                                    placeholder="e.g. T2026ABC123456"
+                                    style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 6px; border: 1px solid #444; background: #111; color: #fff; font-family: monospace; font-size: 14px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-btn">Place Order</button>
+                </form>
+            </div>
+
+            <div id="empty-cart-msg" style="display: none; text-align: center; padding: 50px;">
+                <h3>Your cart is empty</h3>
+                <a href="index.html" class="auth-btn"
+                    style="display: inline-block; margin-top: 20px; width: auto; padding: 10px 30px;">Continue
+                    Shopping</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col contact-info">
+                <h3>Contact</h3>
+                <p><strong>Phone:</strong> 03489025958</p>
+                <p><strong>Email:</strong> ayeshaluqman59@gmail.com</p>
+                <p><strong>Address:</strong> Peoples Colony Gujranwala</p>
+                <p><strong>Timing:</strong> 10 AM – 10 PM</p>
+            </div>
+            <div class="footer-col links">
+                <h3>Links</h3>
+                <ul>
+                    <li><a href="care.html">Jewellery Care</a></li>
+                    <li><a href="service.html">After Sales Service</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="exchange.html">Exchange Policy</a></li>
+                    <li><a href="shipping.html">Orders & Shipping</a></li>
+                    <li><a href="stores.html">Stores</a></li>
+                </ul>
+            </div>
+            <div class="footer-col newsletter">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get special offers and once-in-a-lifetime deals.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2026 ASjewells. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="whatsapp-btn">
+        <a href="https://wa.me/923489025958" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        </a>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js?v=2.1"></script>
+</body>
+
+</html>

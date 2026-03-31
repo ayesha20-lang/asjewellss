@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - ASjewells</title>
+    <link rel="stylesheet" href="style.css?v=2.1">
+</head>
+<body>
+    <header>
+        <div class="top-announcement">
+            <p> Best Prices | Stores</p>
+        </div>
+        <nav>
+            <div class="logo"><a href="index.html">ASjewells Admin</a></div>
+            <div class="nav-auth">
+                <a href="index.html">Back to Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-main">
+        <div class="auth-card">
+            <h2>Admin Login</h2>
+            <form class="auth-form" id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-username">Username</label>
+                    <input type="text" id="admin-username" placeholder="Enter Admin Username" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" placeholder="Enter Admin Password" required>
+                </div>
+                <button type="submit" class="auth-btn">Login to Dashboard</button>
+            </form>
+
+            <div id="admin-otp-section" style="display: none; margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
+                <h3 style="color: #f0c48a; margin-bottom: 15px; text-align: center;">Two-Factor Verification</h3>
+                <p style="font-size: 13px; color: #888; text-align: center; margin-bottom: 20px;">Enter the 6-digit code sent to your phone/email.</p>
+                
+                <div class="form-group">
+                    <input type="text" id="otp-code" placeholder="------" maxlength="6" 
+                           style="text-align: center; font-size: 24px; letter-spacing: 10px; font-weight: bold; padding: 15px; background: #111; color: #f0c48a; border: 1px solid #333;">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                    <button id="verify-otp-btn" class="auth-btn">Verify & Enter Dashboard</button>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <button id="resend-whatsapp" style="background: #25D366; color: #fff; border: none; padding: 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;">Get via WhatsApp</button>
+                        <button id="resend-email" style="background: #444; color: #fff; border: none; padding: 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;">Get via Email</button>
+                    </div>
+                </div>
+                <p id="otp-error" style="color: #ff4444; font-size: 12px; margin-top: 10px; text-align: center; display: none;">Invalid or expired code.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>Copyright © 2026 ASjewells Admin.</p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js?v=2.1"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASjewells</title>
+    <link rel="stylesheet" href="style.css?v=2.1">
+</head>
+<body>
+    <header>
+        <div class="top-announcement">
+            <p>Free Shipping | Best Prices Since 2009! | Stores</p>
+        </div>
+        <div class="eid-notice">
+            <p>Orders placed after 16th March will be delivered after Eid. Prices exclude GST. 3% GST applied at checkout.</p>
+        </div>
+        <nav>
+            <div class="logo"><a href="index.html">ASjewells</a></div>
+            <div class="nav-categories">
+                <a href="#" class="dropdown-toggle">Shop by Category <span class="arrow">&#9662;</span></a>
+                <ul class="dropdown">
+                    <li><a href="index.html">All Categories</a></li>
+                    <li><a href="index.html?category=Earrings">Earrings</a></li>
+                    <li><a href="index.html?category=Rings">Rings</a></li>
+                    <li><a href="index.html?category=Pendants">Pendants</a></li>
+                    <li><a href="index.html?category=Bracelets">Bracelets</a></li>
+                    <li><a href="index.html?category=Sets">Sets</a></li>
+                    <li><a href="index.html?category=Men">Men</a></li>
+                    <li><a href="index.html?category=Religious Pendants">Religious Pendants</a></li>
+                    <li><a href="index.html?category=Jhumkas">Jhumkas</a></li>
+                </ul>
+            </div>
+            <div class="nav-search">
+                <input type="text" id="nav-search-bar" placeholder="Search Products">
+            </div>
+            <div class="nav-auth" id="nav-auth-links">
+                <a href="login.html">Login</a>
+                <a href="signup.html">Register</a>
+            </div>
+            <div class="nav-cart">
+                <a href="cart.html">
+                    <span id="cart-count">0</span>
+                    Cart
+                </a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div class="product-grid">
+            <!-- Product listing will be dynamically inserted here -->
+        </div>
+
+        <section class="extra-sections">
+            <div class="extra-item">
+                <i class="icon-best-price"></i>
+                <h4>Best Price Promise</h4>
+                <p>We guarantee the best prices for premium jewellery since 2009.</p>
+            </div>
+            <div class="extra-item">
+                <i class="icon-service"></i>
+                <h4>After Sales Service</h4>
+                <p>Dedicated support for all your jewellery care and repairs.</p>
+            </div>
+        </section>
+
+        <!-- New: Customer Reviews Section -->
+        <section class="reviews-section" id="customer-reviews-section">
+            <h2 class="section-title">Happy Customers</h2>
+            <div class="reviews-container" id="homepage-reviews">
+                <!-- Reviews will be dynamically inserted here -->
+                <div class="reviews-placeholder">Loading stunning reviews...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col contact-info">
+                <h3>Contact</h3>
+                <p><strong>Phone:</strong> 03489025958</p>
+                <p><strong>Email:</strong> ayeshaluqman59@gmail.com</p>
+                <p><strong>Address:</strong> Peoples Colony Gujranwala</p>
+                <p><strong>Timing:</strong> 10 AM – 10 PM</p>
+            </div>
+            <div class="footer-col links">
+                <h3>Links</h3>
+                <ul>
+                    <li><a href="care.html">Jewellery Care</a></li>
+                    <li><a href="service.html">After Sales Service</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="exchange.html">Exchange Policy</a></li>
+                    <li><a href="shipping.html">Orders & Shipping</a></li>
+                    <li><a href="stores.html">Stores</a></li>
+                </ul>
+            </div>
+            <div class="footer-col newsletter">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get special offers and once-in-a-lifetime deals.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2026 ASjewells. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="whatsapp-btn">
+        <a href="https://wa.me/923489025958" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        </a>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <div class="modal-image-container">
+                <img id="modal-img" src="" alt="Product Image">
+            </div>
+            <div class="modal-info">
+                <h2 id="modal-title">Product Name</h2>
+                <p class="style-no" id="modal-style">Style #:</p>
+                <p class="price" id="modal-price">Rs 0</p>
+                <p class="description" id="modal-description">Product Description takes place here.</p>
+                
+                <div class="details-table-container">
+                    <table class="details-table">
+                        <thead>
+                            <tr>
+                                <th>Color</th>
+                                <th>Metal Finish</th>
+                                <th>Stone Color</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td id="modal-color">Gold</td>
+                                <td id="modal-metal">Gold Plated</td>
+                                <td id="modal-stone">None</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button class="modal-add-to-cart" id="modal-add-cart-btn" data-id="">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js?v=2.1"></script>
+</body>
+</html>
